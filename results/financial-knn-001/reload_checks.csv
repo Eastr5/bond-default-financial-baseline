@@ -1,0 +1,9 @@
+﻿model,part,max_score_difference
+RandomForest,validation,3.469446951953614e-18
+RandomForest,test,1.3877787807814457e-17
+MLP,validation,0.0
+MLP,test,0.0
+FinancialGraphSAGE,validation,0.0
+FinancialGraphSAGE,test,0.0
+PermutedGraphSAGE,validation,0.0
+PermutedGraphSAGE,test,0.0

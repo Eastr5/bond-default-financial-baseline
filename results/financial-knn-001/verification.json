@@ -1,0 +1,12 @@
+{
+  "metric_rows_verified": 16,
+  "models_reloaded": 12,
+  "cohorts_equal": true,
+  "thresholds_verified": true,
+  "AUC_AP_precision_recall_f1_confusion_match": true,
+  "nearest_neighbor_receivers_independently_checked": 100,
+  "degree_preserved": true,
+  "same_year_edges": true,
+  "ensemble_scores_reproduced": true,
+  "selection_validation_only": true
+}

@@ -4,7 +4,11 @@
 
 本仓库固定一个主财报视图、13项财务变量、一张5近邻相似图、一层16维隐藏层。四个对照是RandomForest、MLP、财务GraphSAGE和度数匹配置换图，不做参数搜索。历史复杂图实验保留在原项目中，本仓库从这个基础实验开始。
 
-先读 [固定协议](PROTOCOL.md) 和 [唯一配置](configs/financial_knn_v1.json)。结果产生后统一放在 `results/financial-knn-001/`；逐公司数据和模型放在本地 `runs/`，不上传GitHub。
+先读 [固定协议](PROTOCOL.md) 和 [唯一配置](configs/financial_knn_v1.json)。首次实验已完成，见 [结果说明](results/financial-knn-001/REPORT.md)；逐公司数据和模型放在本地 `runs/`，不上传GitHub。
+
+测试集三种子平均预测：RandomForest的AUC为0.8662、AP为0.1490；无图MLP为0.8186、0.0081；财务GraphSAGE为0.7465、0.0042。当前财务相似图没有表现出跨期增量。GraphSAGE是验证AP选出的模型，森林在诊断测试表现最好，两者分别记录，未按测试结果重新选模。
+
+后续记录方式见 [实验流程](WORKFLOW.md)。本版保留为基础，不继续扩充关系或网络模块。
 
 ## 运行
 
@@ -15,6 +19,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python run_experiment.py --input "本地财务节点表.csv" --config configs/financial_knn_v1.json --run-dir runs/financial-knn-001
 python verify_run.py --run-dir runs/financial-knn-001
+python export_summary.py --run-dir runs/financial-knn-001
 ```
 
 输入可以使用原项目财务节点表的中文元数据列，也可以使用规范列：`view, company_code, prediction_date, supervised, label`，再加配置中的13个英文财务字段。公司×预测日必须唯一。训练、验证和测试数量及正例数必须符合配置；错样本会直接停止。缺失财务值用空字符串表示。
