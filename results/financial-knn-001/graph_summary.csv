@@ -1,0 +1,4 @@
+﻿part,N,positive,graph_N,graph_positive,incomplete_financial_N,edges
+train,8408,41,8336,41,72,41680
+validation,2695,20,2668,20,27,13340
+test,8116,17,8019,16,97,40095

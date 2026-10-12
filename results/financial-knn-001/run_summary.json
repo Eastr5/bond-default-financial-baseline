@@ -1,0 +1,110 @@
+{
+  "experiment_id": "financial-knn-001",
+  "config": {
+    "experiment_id": "financial-knn-001",
+    "view": "主视图",
+    "features": [
+      "log_assets",
+      "leverage",
+      "profit_assets",
+      "ocf_assets",
+      "cash_assets",
+      "current_assets_assets",
+      "current_liabilities_assets",
+      "working_capital_assets",
+      "cash_current_liabilities",
+      "ocf_current_liabilities",
+      "revenue_assets",
+      "net_margin",
+      "financing_cf_assets"
+    ],
+    "train_years": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "validation_years": [
+      2020
+    ],
+    "test_years": [
+      2022,
+      2023,
+      2024
+    ],
+    "expected_counts": {
+      "train": [
+        8408,
+        41
+      ],
+      "validation": [
+        2695,
+        20
+      ],
+      "test": [
+        8116,
+        17
+      ]
+    },
+    "winsor_quantiles": [
+      0.01,
+      0.99
+    ],
+    "k_neighbors": 5,
+    "distance": "euclidean",
+    "graph_complete_financials_only": true,
+    "hidden_dim": 16,
+    "max_epochs": 160,
+    "evaluate_every": 5,
+    "patience_epochs": 30,
+    "learning_rate": 0.005,
+    "weight_decay": 0.001,
+    "neural_loss": "balanced_BCE",
+    "seeds": [
+      17,
+      43,
+      89
+    ],
+    "permutation_seed": 20261012,
+    "rf": {
+      "n_estimators": 300,
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.7,
+      "class_weight": null
+    },
+    "models": [
+      "RandomForest",
+      "MLP",
+      "FinancialGraphSAGE",
+      "PermutedGraphSAGE"
+    ]
+  },
+  "config_SHA256": "89f6bc3959af65a5d45af0736b8bd97adc62ae91fc0922edb071a315ce817846",
+  "code_SHA256": "4d3db55a09a5419cd394eecd38ea0f4b1e7ca4c37198f15b7730d568e2cc869a",
+  "git_commit_before_training": "f398190b5efc89104bb0b6be869d0dafbed96627",
+  "versions": {
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.0",
+    "torch": "2.6.0",
+    "joblib": "1.4.2"
+  },
+  "python": "3.10.10",
+  "fit_count": 12,
+  "selected_model": "FinancialGraphSAGE",
+  "validation_APs": {
+    "RandomForest": 0.03018513021631047,
+    "MLP": 0.03570372341580871,
+    "FinancialGraphSAGE": 0.0645763147564962
+  },
+  "graph_edges": 95115,
+  "permuted_edge_changed_fraction": 1.0,
+  "per_node_in_out_degree_preserved": true,
+  "seconds": 25.20924401283264,
+  "source_unchanged": true,
+  "raw_data_included": false,
+  "row_level_predictions_included": false,
+  "models_included": false
+}
