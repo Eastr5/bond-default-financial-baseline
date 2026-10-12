@@ -1,0 +1,29 @@
+{
+  "experiment_id": "financial-knn-001",
+  "view": "主视图",
+  "features": [
+    "log_assets", "leverage", "profit_assets", "ocf_assets", "cash_assets",
+    "current_assets_assets", "current_liabilities_assets", "working_capital_assets",
+    "cash_current_liabilities", "ocf_current_liabilities", "revenue_assets",
+    "net_margin", "financing_cf_assets"
+  ],
+  "train_years": [2013, 2014, 2015, 2016, 2017, 2018],
+  "validation_years": [2020],
+  "test_years": [2022, 2023, 2024],
+  "expected_counts": {"train": [8408, 41], "validation": [2695, 20], "test": [8116, 17]},
+  "winsor_quantiles": [0.01, 0.99],
+  "k_neighbors": 5,
+  "distance": "euclidean",
+  "graph_complete_financials_only": true,
+  "hidden_dim": 16,
+  "max_epochs": 160,
+  "evaluate_every": 5,
+  "patience_epochs": 30,
+  "learning_rate": 0.005,
+  "weight_decay": 0.001,
+  "neural_loss": "balanced_BCE",
+  "seeds": [17, 43, 89],
+  "permutation_seed": 20261012,
+  "rf": {"n_estimators": 300, "max_depth": 6, "min_samples_leaf": 20, "max_features": 0.7, "class_weight": null},
+  "models": ["RandomForest", "MLP", "FinancialGraphSAGE", "PermutedGraphSAGE"]
+}
